@@ -36,10 +36,30 @@ class StoreTests(TestCase):
                 self.client.get(path), "Treat not found", status_code=404
             )
         self.assertContains(
-            self.client.get("/products/?category=Toffees"), 'class="card"', count=1
+            self.client.get("/products/?category=Toffees"), 'class="card"', count=2
         )
         self.assertContains(self.client.get("/products/?q=LOVE"), "Love Candy")
         self.assertContains(self.client.get("/products/?q=xyz"), "No products")
+
+    def test_fruitz(self):
+        item = Product.objects.get(slug="fruitz-9999")
+        self.assertRedirects(
+            self.client.get("/products/fruity-99/"),
+            item.get_absolute_url(),
+            status_code=301,
+        )
+        self.assertContains(self.client.get("/products/?q=fruitz"), "Fruitz 9999")
+        self.assertEqual(item.category, "Toffees")
+        self.assertEqual(item.flavours, "")
+        self.assertEqual(item.cover.sample, "fruitz")
+        self.assertEqual(
+            [w.wrapper_colour for w in item.wrappers],
+            ["Lavender", "Copper", "Light green", "Sky blue", "Pink", "Orange"],
+        )
+        home = self.client.get("/")
+        for photo in item.photos.all():
+            self.assertContains(home, photo.src)
+            self.assertTrue(Path("assets/photos", photo.sample + ".webp").is_file())
 
     def test_enquiries(self):
         self.assertEqual(

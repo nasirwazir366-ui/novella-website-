@@ -734,8 +734,8 @@ input[type="checkbox"] {
 .pairs img {display:block;margin:auto;width:88%;height:65px}
 .detail:has(.pairs) .pack {aspect-ratio:1.35;background:#e1f6cc}
 .detail:has(.pairs) .pack img {width:94%;height:90%}
-/* Delvor product gallery */
-.detail .delvor-stage {
+/* Toffee product galleries */
+.detail .toffee-stage {
   aspect-ratio: 1;
   overflow: hidden;
   isolation: isolate;
@@ -744,14 +744,14 @@ input[type="checkbox"] {
   user-select: none;
   cursor: grab;
 }
-.delvor-stage:active {cursor: grabbing}
-.delvor-stage img, .delvor-stage svg, .toffee-ring {pointer-events:none}
-.delvor-stage .delvor-main {
+.toffee-stage:active {cursor: grabbing}
+.toffee-stage img, .toffee-stage svg, .toffee-ring {pointer-events:none}
+.toffee-stage .toffee-main {
   width: 68%;
   height: 59%;
   z-index: 1;
 }
-.delvor-stage button {
+.toffee-stage button {
   position: absolute;
   z-index: 2;
   width: clamp(38px, 3.4vw, 50px);
@@ -762,11 +762,11 @@ input[type="checkbox"] {
   display: grid;
   place-items: center;
 }
-.delvor-stage button:hover {background:var(--ink);color:white}
+.toffee-stage button:hover {background:var(--ink);color:white}
 .gallery-back {left:2%}
 .gallery-back svg {transform:rotate(180deg)}
 .gallery-next {right:2%}
-.delvor-stage .gallery-status {position:absolute;padding:0;background:transparent;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.toffee-stage .gallery-status {position:absolute;padding:0;background:transparent;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .toffee-ring {
   position:absolute;
   inset:0;
@@ -806,10 +806,31 @@ input[type="checkbox"] {
 .glint + .glint {top:83%;left:72%}
 .wrapper-list button {background:white;padding:6px;border:2px solid transparent;border-radius:12px;font-size:14px}
 .wrapper-list button:hover, .wrapper-list [aria-pressed="true"] {border-color:var(--pink)}
-.delvor-stage + .thumbs {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1.5%;margin-bottom:12px}
-.delvor-stage + .thumbs button {padding:4px;aspect-ratio:1}
-.delvor-stage + .thumbs img {width:100%;height:100%;object-fit:contain}
+.toffee-stage + .thumbs {display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:1.5%;margin-bottom:12px}
+.toffee-stage + .thumbs button {padding:4px;aspect-ratio:1}
+.toffee-stage + .thumbs img {width:100%;height:100%;object-fit:contain}
 @media(max-width:850px) {
-  .delvor-stage .delvor-main {width:61%}
-  .delvor-stage button svg {width:20px}
+  .toffee-stage .toffee-main {width:61%}
+  .toffee-stage button svg {width:20px}
 }
+
+.card .pack.fruitz-pack,
+.detail .fruitz-stage {
+  background: radial-gradient(ellipse at 48% 47%, #176dcb, #051957 65%, #020730);
+}
+.detail .fruitz-stage::before {
+  content: "";
+  position: absolute;
+  inset: 10%;
+  border: 1px solid #ffe69d85;
+  border-radius: 50%;
+  box-shadow: 0 0 22px #ffcf6e36, inset 0 0 18px #ffcf6e2b;
+}
+.fruitz-stage .glint {color: #ffe69d}
+.fruitz-stage + .thumbs button {padding: 1px}
+.detail:has(.fruitz-stage) .wrapper-list {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  max-width:410px;
+}
+.detail:has(.fruitz-stage) .wrapper-list img {width:min(100%,96px)}

@@ -111,7 +111,7 @@ class Product(models.Model):
 
 
 class ProductPhoto(Photo):
-    wrapper_colour = models.CharField(max_length=40, blank=True, help_text="Set for individual wrappers only. First five float around this product on the homepage.")
+    wrapper_colour = models.CharField(max_length=40, blank=True, help_text="Set for individual wrappers only. Up to six float around this product on the homepage.")
     product = models.ForeignKey(
         Product, related_name="photos", on_delete=models.CASCADE
     )

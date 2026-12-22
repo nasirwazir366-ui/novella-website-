@@ -104,7 +104,7 @@ all(".close").forEach((b) => (b.onclick = () => b.closest("dialog").close()));
 const thumbs = all(".thumbs button");
 if (thumbs.length) {
   const image = $(".detail .pack img");
-  const stage = $(".delvor-stage");
+  const stage = $(".toffee-stage");
   const colours = all(".wrapper-list button");
   let index = 0,
     turn = 0;

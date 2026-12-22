@@ -1,1 +1,1 @@
-<div class="pack">{% if p.cover %}<img src="{{ p.cover.src }}" alt="{{ p.cover.alt }}" loading="lazy">{% else %}<img src="/static/photos/{% cycle 'green' 'purple' 'pink' %}.webp" loading="lazy" alt=""><small>Photo coming soon</small>{% endif %}</div>
+<div class="pack{% if p.slug == "fruitz-9999" %} fruitz-pack{% endif %}">{% if p.cover %}<img src="{{ p.cover.src }}" alt="{{ p.cover.alt }}" loading="lazy">{% else %}<img src="/static/photos/{% cycle 'green' 'purple' 'pink' %}.webp" loading="lazy" alt=""><small>Photo coming soon</small>{% endif %}</div>

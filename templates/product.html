@@ -2,8 +2,8 @@
 {% block main %}
 <section class="wrap split detail">
 <div class="product-gallery">
-{% if item.slug == "eclair-delvor" and item.photos.all|length > 1 %}
-  {% include "delvor_gallery.html" %}
+{% if toffee_gallery %}
+  {% include "toffee_gallery.html" %}
 {% else %}
   {% include 'pack.html' with p=item %}
 {% endif %}
@@ -13,7 +13,7 @@
 <h1>{{ item.name }}</h1><strong>{{ item.category }}</strong>
 <p>{{ item.description|default:"Contact us for current product details and availability." }}</p>
 <dl><dt>Available flavours</dt><dd>{{ item.flavours|default:"Ask for details" }}</dd>
-{% if item.wrappers and item.slug != "monstix" %}<dt>Wrapper colours</dt><dd class="wrapper-list">{% for w in item.wrappers %}{% if item.slug == "eclair-delvor" and item.photos.all|length > 1 %}
+{% if item.wrappers and item.slug != "monstix" %}<dt>Wrapper colours</dt><dd class="wrapper-list">{% for w in item.wrappers %}{% if toffee_gallery %}
 <button type="button" data-photo="{{ w.pk }}" aria-pressed="{% if w == item.cover %}true{% else %}false{% endif %}"><img src="{{ w.src }}" alt="">{{ w.wrapper_colour }}</button>
 {% else %}<span><img src="{{ w.src }}" alt="{{ w.alt }}">{{ w.wrapper_colour }}</span>{% endif %}{% endfor %}</dd>{% endif %}
 <dt>Packaging sizes</dt><dd>{{ item.packaging_sizes|default:"Ask for details" }}</dd>

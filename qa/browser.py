@@ -44,6 +44,7 @@ def check(browser):
         ("love", "love-candy"),
         ("kesh", "kesh-candy"),
         ("monstix", "monstix"),
+        ("fruitz", "fruitz-9999"),
     ]:
         assert p.get_attribute(".hero", "data-theme") == theme
         scene = p.locator(".scene:visible")
@@ -114,7 +115,17 @@ def check(browser):
     p.click("#menu")
     p.click("summary")
     p.get_by_text("Toffees", exact=True).first.click()
-    assert p.locator(".card").count() == 1
+    assert p.locator(".card").count() == 2
+    p.locator('.card > a[href="/products/fruitz-9999/"]').click()
+    assert p.locator(".fruitz-stage .toffee-ring img").count() == 6
+    assert p.locator(".thumbs button").count() == 7
+    for colour in ["lavender", "copper", "green", "blue", "pink", "orange"]:
+        p.locator(".wrapper-list button", has_text=colour).click()
+        assert f"fruitz-{colour}.webp" in p.get_attribute(".toffee-main", "src")
+    p.click(".gallery-next")
+    assert p.get_attribute(".toffee-main", "src").endswith("/fruitz.webp")
+    p.click(".detail .btn")
+    assert "Fruitz 9999" in p.locator("label:has(input:checked)").inner_text()
     go("/products/eclair-delvor/")
     stage = p.locator(".delvor-stage")
     assert stage.locator(".toffee-ring img").count() == 6
@@ -122,7 +133,7 @@ def check(browser):
     def selected():
         assert p.locator(".thumbs [aria-pressed=true]").count() == 1
         thumb = p.locator(".thumbs [aria-pressed=true] img")
-        src = stage.locator(".delvor-main").evaluate("el=>el.src")
+        src = stage.locator(".toffee-main").evaluate("el=>el.src")
         assert src == thumb.evaluate("el=>el.src")
         return src
 

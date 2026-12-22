@@ -16,7 +16,7 @@
       <div class="scene-inner">
         <div class="scene-copy">
           <div class="imprint"><svg><use href="#star"/></svg>Novella Foods <i></i> {{ p.category }}<svg><use href="#star"/></svg></div>
-          <h1 class="scene-title"><span>{{ scene.first }}</span>{% if scene.last %} <em>{{ scene.last }}</em>{% endif %}</h1>
+          <h1 class="scene-title"><span>{% if scene.theme == 'fruitz' %}{% for letter in scene.first %}<b>{{ letter }}</b>{% endfor %}{% else %}{{ scene.first }}{% endif %}</span>{% if scene.last %} <em>{{ scene.last }}</em>{% endif %}</h1>
           <p>{{ scene.caption }}</p>
           <div class="scene-actions">
             <a class="discover" href="{{ p.get_absolute_url }}" aria-label="Discover {{ p.name }}">Discover <svg><use href="#arrow"/></svg></a>
@@ -25,7 +25,7 @@
         </div>
         <a class="slide" draggable="false" href="{{ p.get_absolute_url }}" aria-label="View {{ p.name }}">
           <img class="show-pack" src="{{ p.cover.src }}" alt="{{ p.cover.alt }}" {% if forloop.first %}fetchpriority="high"{% else %}fetchpriority="low"{% endif %}>
-          {% for wrapper in p.wrappers|slice:":5" %}
+          {% for wrapper in p.wrappers|slice:":6" %}
             <img class="show-piece piece-{{ forloop.counter }}" src="{{ wrapper.src }}" alt="">
           {% empty %}
             {% if scene.theme == 'mini' %}

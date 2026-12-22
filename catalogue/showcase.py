@@ -22,7 +22,10 @@ SCENES = {
         "Pick your sour chewy stick. Green Apple, Blueberry or Strawberry?",
     ),
     "aiteen-candy": ("aiteen", "Meet Aiteen Candy from Novella Foods in Pakistan."),
-    "fruity-99": ("fruity", "Discover Fruity 99 from the Novella Foods collection."),
+    "fruitz-9999": (
+        "fruitz",
+        "Six colours, one golden pouch. Which Fruitz toffee will you unwrap first?",
+    ),
 }
 
 
@@ -39,5 +42,7 @@ def product_scene(product):
         "caption": (
             caption if theme != "classic" else product.description[:120] or caption
         ),
-        "backdrop": theme if theme in {"mini", "delvor", "love", "kesh"} else None,
+        "backdrop": (
+            theme if theme in {"mini", "delvor", "love", "kesh", "fruitz"} else None
+        ),
     }

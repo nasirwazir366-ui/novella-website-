@@ -99,12 +99,6 @@
   --accent: #006452;
   --turn: -10deg;
 }
-[data-theme="fruity"] {
-  --base: #ffdf66;
-  --text: #361247;
-  --accent: #b60649;
-  --face: Fredoka, sans-serif;
-}
 .scene {
   background:
     radial-gradient(circle at 72% 52%, #fff8 0%, transparent 42%), var(--base);
@@ -594,10 +588,6 @@
 [data-theme="classic"] .scene-title {
   font-size: clamp(40px, 6vw, 100px);
 }
-[data-theme="fruity"] .scene-title em {
-  font-size: 1.15em;
-  transform: rotate(9deg);
-}
 [data-theme="aiteen"] .scene-title {
   font-size: min(8.2vw, 128px);
 }
@@ -900,5 +890,175 @@
     opacity: 0;
     rotate: -215deg;
     translate: 0 -85%;
+  }
+}
+
+/* Fruitz 9999 */
+[data-theme="fruitz"] {
+  --base: #010630;
+  --text: #fff9ec;
+  --accent: #ffda75;
+  --on-accent: #100e42;
+  --turn: 6deg;
+  --face: Fredoka, sans-serif;
+}
+.scene[data-theme="fruitz"] {
+  background: var(--base);
+}
+[data-theme="fruitz"] .scene-copy {
+  text-align: center;
+  padding: 0;
+}
+[data-theme="fruitz"] :is(.imprint, .scene-actions) {
+  justify-content: center;
+}
+[data-theme="fruitz"] .imprint {
+  color: var(--accent);
+}
+[data-theme="fruitz"] .imprint svg:last-child {
+  display: block;
+}
+[data-theme="fruitz"] p {
+  text-wrap: balance;
+  margin-inline: auto;
+}
+[data-theme="fruitz"] .discover {
+  background: linear-gradient(120deg, #e6ac39, #fff6c9 52%, #ffbc2e);
+}
+[data-theme="fruitz"] .scene-title {
+  font-weight: 400;
+  font-size: min(10vw, 162px);
+  line-height: 0.89;
+  margin: 0.18em 0 0.22em;
+  transform: rotate(-4deg);
+}
+[data-theme="fruitz"] .scene-title span {
+  display: inline-block;
+  filter: drop-shadow(0 0.035em 0 #d3913d);
+  letter-spacing: -0.043em;
+  -webkit-text-stroke: 0.092em #fffdf6;
+  paint-order: stroke fill;
+}
+[data-theme="fruitz"] .scene-title b {
+  font-weight: 400;
+  color: #482394;
+}
+[data-theme="fruitz"] .scene-title b:nth-child(2) {
+  color: #06ae51;
+}
+[data-theme="fruitz"] .scene-title b:nth-child(3) {
+  color: #f51226;
+}
+[data-theme="fruitz"] .scene-title b:nth-child(4) {
+  color: #ffbd04;
+}
+[data-theme="fruitz"] .scene-title b:nth-child(5) {
+  color: #ff7000;
+}
+[data-theme="fruitz"] .scene-title b:nth-child(6) {
+  color: #e6007a;
+}
+[data-theme="fruitz"] .scene-title em {
+  font-size: 0.77em;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: -0.035em;
+  background: linear-gradient(#fff7d8 14%, #ffc750 57%, #ffe8a2 82%);
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0.035em 0 #b66617);
+  margin: 0.09em 0 0 0.6em;
+}
+[data-theme="fruitz"] .show-pack {
+  width: 62%;
+  height: 94%;
+  top: 6%;
+  left: 19%;
+  filter: drop-shadow(0 17px 12px #000a3f99);
+}
+[data-theme="fruitz"] .show-piece {
+  width: 23%;
+  filter: drop-shadow(2px 8px 7px #01002288);
+}
+[data-theme="fruitz"] .piece-1 {
+  left: 0;
+  top: 12%;
+  --angle: -27deg;
+}
+[data-theme="fruitz"] .piece-2 {
+  right: -5%;
+  top: 49%;
+  --angle: 28deg;
+}
+[data-theme="fruitz"] .piece-3 {
+  left: 1%;
+  bottom: 7%;
+  --angle: 28deg;
+}
+[data-theme="fruitz"] .piece-4 {
+  right: 1%;
+  bottom: 4%;
+  --angle: -24deg;
+}
+[data-theme="fruitz"] .piece-5 {
+  right: -4%;
+  top: 12%;
+  --angle: 19deg;
+}
+.piece-6 {
+  left: -3%;
+  top: 46%;
+  --angle: -16deg;
+}
+[data-theme="fruitz"] .twinkle {
+  left: 5%;
+  top: 65%;
+}
+[data-theme="fruitz"] .twinkle:last-child {
+  left: 89%;
+  top: 32%;
+}
+@media (max-width: 720px) {
+  .scene[data-theme="fruitz"] .scene-title {
+    font-size: min(15vw, 81px);
+    margin: 16px 0 20px;
+  }
+  .scene[data-theme="fruitz"] .scene-title em {
+    font-size: 0.78em;
+    margin: 0;
+  }
+  .scene[data-theme="fruitz"] .show-pack {
+    height: 84%;
+    width: 54%;
+    left: 23%;
+    top: 9%;
+  }
+  .scene[data-theme="fruitz"] .backdrop {
+    object-position: 89% center;
+  }
+  .scene[data-theme="fruitz"] .piece-6 {
+    left: -3%;
+  }
+  .scene[data-theme="fruitz"] .piece-2 {
+    right: -3%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-theme="fruitz"] .show-piece {
+    animation-name: orbit-in, bob;
+  }
+  [data-theme="fruitz"] .piece-6 {
+    animation-delay: 0.24s, 1.35s;
+  }
+  [data-theme="fruitz"] .show-piece:nth-of-type(odd) {
+    animation-direction: normal, alternate-reverse;
+  }
+}
+@keyframes orbit-in {
+  from {
+    opacity: 0;
+    rotate: -120deg;
+    scale: 0.35;
+    translate: var(--incoming, 16%) 140%;
   }
 }

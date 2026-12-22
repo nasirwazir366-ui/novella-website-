@@ -130,14 +130,22 @@ def collection(request):
 
 @require_safe
 def detail(request, slug):
+    replacement = {"zombie": "monstix", "fruity-99": "fruitz-9999"}.get(slug)
     if (
-        slug == "zombie"
-        and Product.objects.filter(slug="monstix").exists()
+        replacement
+        and Product.objects.filter(slug=replacement).exists()
         and not Product.objects.filter(slug=slug).exists()
     ):
-        return redirect("product", slug="monstix", permanent=True)
+        return redirect("product", slug=replacement, permanent=True)
     item = get_object_or_404(products(), slug=slug)
-    return page(request, "product", item=item, items=products().exclude(pk=item.pk)[:4])
+    return page(
+        request,
+        "product",
+        item=item,
+        items=products().exclude(pk=item.pk)[:4],
+        toffee_gallery=item.slug in {"eclair-delvor", "fruitz-9999"}
+        and len(item.photos.all()) > 1,
+    )
 
 
 @require_safe
