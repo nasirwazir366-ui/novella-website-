@@ -280,13 +280,13 @@ em {
 }
 .slides,
 .slide,
-.slide img {
+.pouch {
   width: 100%;
   height: 100%;
   object-fit: contain;
   display: block;
 }
-.slides {
+.pouch {
   position: absolute;
   width: 72%;
   height: 84%;
@@ -872,7 +872,7 @@ input[type="checkbox"] {
     );
     mask-image: radial-gradient(ellipse 70% 39% at 50% 70%, black, transparent);
   }
-  .slides {
+  .pouch {
     left: 14%;
     height: 87%;
   }
@@ -1020,3 +1020,15 @@ input[type="checkbox"] {
     gap: 8px;
   }
 }
+
+.slides { position:absolute; inset:0 }
+.slide { position:relative; touch-action:pan-y }
+.slide .sweet[class*="piece-"] {width:22%;filter:drop-shadow(2px 6px 5px #8b432333)}
+.piece-1 {left:2%;top:15%; transform:rotate(-27deg)}
+.piece-2 {right:-5%;top:29%;transform:rotate(25deg);animation-delay:-1s}
+.piece-3 {left:1%;bottom:15%;transform:rotate(23deg);animation-delay:-2s}
+.piece-4 {right:-6%;bottom:21%;transform:rotate(-25deg);animation-delay:-3s}
+.piece-5 {left:38%;bottom:3%;transform:rotate(-8deg)}
+.wrapper-list {display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.wrapper-list span {background:white;padding:6px;border-radius:12px;font-size:14px;text-align:center}
+.wrapper-list img {display:block;width:76px;margin:0 auto 5px}

@@ -105,7 +105,13 @@ class Product(models.Model):
         return next(iter(self.photos.all()), None)
 
 
+    @property
+    def wrappers(self):
+        return [photo for photo in self.photos.all() if photo.wrapper_colour]
+
+
 class ProductPhoto(Photo):
+    wrapper_colour = models.CharField(max_length=40, blank=True, help_text="Set for individual wrappers only. First five float around this product on the homepage.")
     product = models.ForeignKey(
         Product, related_name="photos", on_delete=models.CASCADE
     )

@@ -48,7 +48,7 @@ if (slides.length > 1) {
   });
   $(".art").addEventListener("touchend", (e) => {
     const dx = x - e.changedTouches[0].clientX;
-    if (Math.abs(dx) > 55) show(current + Math.sign(dx));
+    if (Math.abs(dx) > 55) show(current - Math.sign(dx));
   });
 }
 all(".peek").forEach(
