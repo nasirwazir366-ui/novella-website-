@@ -104,7 +104,7 @@ def products():
 def home(request):
     featured = list(products().filter(featured=True))
     return page(
-        request, "home", items=featured, slides=[p for p in featured if p.cover][:3]
+        request, "home", items=featured, slides=[p for p in featured if p.cover]
     )
 
 
@@ -126,6 +126,8 @@ def collection(request):
 
 @require_safe
 def detail(request, slug):
+    if slug == "zombie" and Product.objects.filter(slug="monstix").exists() and not Product.objects.filter(slug=slug).exists():
+        return redirect("product", slug="monstix", permanent=True)
     item = get_object_or_404(products(), slug=slug)
     return page(request, "product", item=item, items=products().exclude(pk=item.pk)[:4])
 

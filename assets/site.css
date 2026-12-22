@@ -1032,3 +1032,10 @@ input[type="checkbox"] {
 .wrapper-list {display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .wrapper-list span {background:white;padding:6px;border-radius:12px;font-size:14px;text-align:center}
 .wrapper-list img {display:block;width:76px;margin:0 auto 5px}
+.thumbs.pairs {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.pairs button {font-size:14px}
+.pairs img {display:block;margin:auto;width:88%;height:65px}
+.detail:has(.pairs) .pack {aspect-ratio:1.35;background:#e1f6cc}
+.detail:has(.pairs) .pack img {width:94%;height:90%}
+.slide[href="/products/monstix/"] .sweet[class*="piece-"] {width:32%}
+.slide[href="/products/monstix/"] .piece-2 {top:68%}

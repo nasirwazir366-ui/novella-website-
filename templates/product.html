@@ -2,13 +2,13 @@
 {% block main %}
 <section class="wrap split detail">
 <div>{% include 'pack.html' with p=item %}
-{% if item.photos.all|length > 1 %}<div class="thumbs">{% for photo in item.photos.all %}<button aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"><img src="{{ photo.src }}" alt="{{ photo.alt }}"></button>{% endfor %}</div>{% endif %}
+{% if item.photos.all|length > 1 %}<div class="thumbs {% if item.slug == "monstix" %}pairs{% endif %}">{% for photo in item.photos.all %}<button aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"><img src="{{ photo.src }}" alt="{{ photo.alt }}">{% if item.slug == "monstix" %}{{ photo.alt|cut:"Monstix " }}{% endif %}</button>{% endfor %}</div>{% endif %}
 {% if item.cover.sample %}<small>Illustrative packaging · Final artwork may vary.</small>{% endif %}</div>
 <div><a href="/products/">← All products</a>
 <h1>{{ item.name }}</h1><strong>{{ item.category }}</strong>
 <p>{{ item.description|default:"Contact us for current product details and availability." }}</p>
 <dl><dt>Available flavours</dt><dd>{{ item.flavours|default:"Ask for details" }}</dd>
-{% if item.wrappers %}<dt>Wrapper colours</dt><dd class="wrapper-list">{% for w in item.wrappers %}<span><img src="{{ w.src }}" alt="{{ w.alt }}">{{ w.wrapper_colour }}</span>{% endfor %}</dd>{% endif %}
+{% if item.wrappers and item.slug != "monstix" %}<dt>Wrapper colours</dt><dd class="wrapper-list">{% for w in item.wrappers %}<span><img src="{{ w.src }}" alt="{{ w.alt }}">{{ w.wrapper_colour }}</span>{% endfor %}</dd>{% endif %}
 <dt>Packaging sizes</dt><dd>{{ item.packaging_sizes|default:"Ask for details" }}</dd>
 <dt>Specifications</dt><dd>{{ item.specifications|default:"Ask for details"|linebreaksbr }}</dd></dl>
 <a class="btn" href="/wholesale/?product={{ item.slug }}">Wholesale Enquiry <svg><use href="#arrow"/></svg></a></div>

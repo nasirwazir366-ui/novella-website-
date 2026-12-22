@@ -41,7 +41,7 @@ def check(browser):
     p.click(".forward")
     assert "delvor" in p.locator(".slide:visible").get_attribute("href")
     p.click(".prev")
-    p.locator(".dots button").last.click()
+    p.locator(".dots button").nth(2).click()
     p.click(".slide:visible")
     assert p.url.endswith("/products/love-candy/")
     p.click("#find")

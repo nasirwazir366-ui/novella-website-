@@ -88,7 +88,7 @@ class Product(models.Model):
     featured = models.BooleanField(default=False)
     position = models.PositiveSmallIntegerField(
         default=0,
-        help_text="Lower numbers appear first. First three featured products with images form the homepage slideshow.",
+        help_text="Lower numbers appear first. Featured products with images form the homepage slideshow.",
     )
 
     class Meta:
