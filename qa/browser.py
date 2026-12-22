@@ -38,6 +38,38 @@ def check(browser):
         return [...document.querySelectorAll('nav a:not(.brand), nav button, nav summary')].every(el=>{
          const r=el.getBoundingClientRect();return !r.width||r.left>=box.right||r.right<=box.left
         })}"""), w
+    for theme, slug in [
+        ("mini", "mini-candy"),
+        ("delvor", "eclair-delvor"),
+        ("love", "love-candy"),
+        ("kesh", "kesh-candy"),
+        ("monstix", "monstix"),
+    ]:
+        assert p.get_attribute(".hero", "data-theme") == theme
+        scene = p.locator(".scene:visible")
+        assert scene.get_attribute("data-theme") == theme
+        for link in (".discover", ".slide"):
+            assert scene.locator(link).get_attribute("href") == f"/products/{slug}/"
+        assert scene.locator(".large").get_attribute("href") == "/products/"
+        assert scene.locator(".show-pack").evaluate("img => img.naturalWidth > 0")
+        p.click(".forward")
+
+    p.locator(".hero").scroll_into_view_if_needed()
+    for delta, target in [(150, "delvor"), (-150, "mini")]:
+        box = p.locator(".slide:visible").bounding_box()
+        x, y = box["x"] + box["width"] / 2, box["y"] + box["height"] / 2
+        p.mouse.move(x, y)
+        p.mouse.down()
+        p.mouse.move(x + delta, y, steps=5)
+        p.mouse.up()
+        assert p.url == base + "/"
+        assert p.get_attribute(".hero", "data-theme") == target
+
+    p.locator(".discover:visible").press("ArrowRight")
+    assert p.locator(".scene:visible .discover").evaluate(
+        "a=>a===document.activeElement"
+    )
+    p.locator(".discover:visible").press("ArrowLeft")
     p.click(".forward")
     assert "delvor" in p.locator(".slide:visible").get_attribute("href")
     p.click(".prev")

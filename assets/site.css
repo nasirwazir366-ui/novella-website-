@@ -169,7 +169,6 @@ summary svg {
   width: min(90%, 520px);
 }
 .btn,
-.round,
 .peek,
 .close {
   display: inline-flex;
@@ -184,7 +183,6 @@ summary svg {
   line-height: 1.3;
 }
 .btn:hover,
-.round:hover,
 .peek:hover,
 .close:hover {
   transform: translateY(-3px);
@@ -201,46 +199,6 @@ summary svg {
 .trade svg {
   transform: rotate(-40deg);
 }
-.large {
-  font-size: 19px;
-  padding: 18px 31px;
-  gap: 22px;
-  box-shadow: 0 5px #a80a45;
-}
-.hero {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  background:
-    radial-gradient(circle at 71% 48%, #fffaba 0, #ffe876 22%, transparent 52%),
-    linear-gradient(112deg, #ffdf53, #ffce29);
-}
-.rays {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: repeating-conic-gradient(
-    from 6deg at 71% 48%,
-    #fff7c540 0deg 10deg,
-    transparent 11deg 23deg
-  );
-  mask-image: radial-gradient(
-    ellipse 49% 93% at 74% 47%,
-    black 15%,
-    transparent
-  );
-}
-.stage {
-  display: grid;
-  grid-template-columns: 50% 50%;
-  align-items: center;
-  height: clamp(545px, 45vw, 740px);
-  padding-bottom: 50px;
-  width: min(80%, 1280px);
-}
-.copy {
-  z-index: 1;
-}
 .eyebrow {
   display: flex;
   align-items: center;
@@ -251,127 +209,6 @@ summary svg {
   letter-spacing: 0.14em;
   margin-bottom: 18px;
 }
-.eyebrow svg {
-  width: 32px;
-  height: 30px;
-  stroke-width: 2.1;
-}
-.hero h1 {
-  font-size: clamp(65px, 7.35vw, 120px);
-  letter-spacing: -0.045em;
-  line-height: 0.99;
-}
-em {
-  font-style: normal;
-  color: var(--pink);
-}
-.copy p {
-  font-size: clamp(17px, 1.42vw, 22px);
-  max-width: 25em;
-  margin: 23px 0 29px;
-  font-weight: 700;
-  line-height: 1.42;
-}
-.art {
-  height: 100%;
-  position: relative;
-  min-width: 0;
-  min-height: 0;
-}
-.slides,
-.slide,
-.pouch {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-}
-.pouch {
-  position: absolute;
-  width: 72%;
-  height: 84%;
-  left: 17%;
-  top: 9%;
-  transform: rotate(10deg);
-  filter: drop-shadow(6px 23px 14px #8b451940);
-}
-.slide {
-  animation: pop 0.45s ease-out;
-}
-@keyframes pop {
-  from {
-    opacity: 0.2;
-    transform: rotate(-10deg) scale(0.86);
-  }
-}
-.sweet,
-.art svg {
-  position: absolute;
-  pointer-events: none;
-}
-.sweet {
-  width: 24%;
-  filter: drop-shadow(3px 12px 7px #8b432333);
-  animation: float 4s infinite ease-in-out;
-}
-@keyframes float {
-  50% {
-    translate: 0 -9px;
-  }
-}
-.mint {
-  top: 21%;
-  left: -4%;
-  transform: rotate(-32deg);
-}
-.grape {
-  top: 57%;
-  right: -12%;
-  transform: rotate(34deg);
-  animation-delay: -2s;
-}
-.berry {
-  bottom: 11%;
-  left: 2%;
-  width: 30%;
-  transform: rotate(24deg);
-  animation-delay: -1s;
-}
-.art .burst {
-  color: white;
-  right: -6%;
-  top: 6%;
-  width: 12%;
-  height: 15%;
-}
-.shine {
-  width: 7%;
-  height: 9%;
-  color: white;
-  left: 8%;
-  top: 52%;
-}
-.shine.next {
-  top: 47%;
-  left: 4%;
-  width: 4%;
-}
-.shine.end {
-  left: 88%;
-  top: 81%;
-  width: 5%;
-}
-.wave {
-  position: absolute;
-  width: 100%;
-  height: clamp(37px, 4vw, 74px);
-  bottom: -1px;
-  left: 0;
-  fill: var(--cream);
-  stroke: none;
-  pointer-events: none;
-}
-.round,
 .peek,
 .close {
   background: white;
@@ -381,46 +218,12 @@ em {
   height: 48px;
   box-shadow: 0 4px 9px #4d241415;
 }
-.round {
-  position: absolute;
-  top: 43%;
-  right: 2%;
-}
-.prev {
-  left: 2%;
-}
-.prev svg {
-  transform: rotate(180deg);
-}
-.dots {
-  position: absolute;
-  left: 50%;
-  bottom: 10%;
-  transform: translateX(-50%);
-  display: flex;
-}
-.dots button {
-  height: 30px;
-  width: 25px;
-  display: grid;
-  place-items: center;
-}
-.dots button:after {
-  content: "";
-  height: 12px;
-  width: 12px;
-  border-radius: 50%;
-  background: white;
-}
-.dots [aria-pressed="true"]:after {
-  background: var(--ink);
-}
 .collection {
   text-align: center;
   padding: 58px 0 74px;
 }
 .hero + .collection {
-  padding-top: 35px;
+  padding-top: 56px;
 }
 .decorated {
   display: flex;
@@ -770,27 +573,6 @@ input[type="checkbox"] {
   .trade {
     padding: 10px 16px;
   }
-  .stage {
-    width: 84%;
-    height: 482px;
-  }
-  .hero h1 {
-    font-size: 7.6vw;
-  }
-  .round {
-    width: 37px;
-    height: 37px;
-    right: 1%;
-  }
-  .prev {
-    left: 1%;
-  }
-  .grape {
-    right: -5%;
-  }
-  .copy p {
-    font-size: 16px;
-  }
   .grid,
   .sections {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -834,72 +616,12 @@ input[type="checkbox"] {
   .trade svg {
     display: none;
   }
-  .stage {
-    display: flex;
-    flex-direction: column;
-    width: 92%;
-    height: auto;
-    padding: 34px 0 55px;
-    text-align: center;
-  }
   .eyebrow {
     font-size: 11px;
     margin-bottom: 9px;
     justify-content: center;
   }
-  .hero h1 {
-    font-size: clamp(48px, 13vw, 73px);
-  }
-  .copy p {
-    margin: 16px auto 18px;
-    max-width: 340px;
-    font-size: 15px;
-  }
-  .large {
-    font-size: 16px;
-    padding: 12px 20px;
-  }
-  .art {
-    width: min(77vw, 365px);
-    height: min(78vw, 355px);
-    margin-top: 8px;
-  }
-  .rays {
-    background: repeating-conic-gradient(
-      at 50% 70%,
-      #fff7c55c 0deg 10deg,
-      transparent 11deg 23deg
-    );
-    mask-image: radial-gradient(ellipse 70% 39% at 50% 70%, black, transparent);
-  }
-  .pouch {
-    left: 14%;
-    height: 87%;
-  }
-  .mint {
-    left: -4%;
-    top: 15%;
-  }
-  .grape {
-    right: -7%;
-    top: 65%;
-  }
-  .berry {
-    left: 0;
-    bottom: 8%;
-  }
-  .round {
-    top: auto;
-    bottom: min(46vw, 218px);
-    right: 3%;
-  }
-  .prev {
-    left: 3%;
-  }
-  .dots {
-    bottom: 5%;
-  }
-  .wrap:not(.stage) {
+  .wrap {
     width: 91%;
   }
   .collection,
@@ -971,11 +693,6 @@ input[type="checkbox"] {
     transition: none !important;
   }
 }
-.hero h1 {
-  white-space: nowrap;
-  font-size: min(7vw, 112px);
-  letter-spacing: -0.032em;
-}
 @media (max-width: 1250px) {
   #links > a:nth-child(5) {
     display: none;
@@ -984,18 +701,6 @@ input[type="checkbox"] {
 @media (max-width: 980px) {
   #links > a:nth-child(5) {
     display: block;
-  }
-}
-@media (max-width: 720px) {
-  .hero h1 {
-    font-size: min(14vw, 76px);
-  }
-}
-@media (min-width: 721px) {
-  .mint {
-    left: 3%;
-    top: 15%;
-    width: 21%;
   }
 }
 @media (min-width: 981px) and (max-width: 1250px) {
@@ -1021,14 +726,6 @@ input[type="checkbox"] {
   }
 }
 
-.slides { position:absolute; inset:0 }
-.slide { position:relative; touch-action:pan-y }
-.slide .sweet[class*="piece-"] {width:22%;filter:drop-shadow(2px 6px 5px #8b432333)}
-.piece-1 {left:2%;top:15%; transform:rotate(-27deg)}
-.piece-2 {right:-5%;top:29%;transform:rotate(25deg);animation-delay:-1s}
-.piece-3 {left:1%;bottom:15%;transform:rotate(23deg);animation-delay:-2s}
-.piece-4 {right:-6%;bottom:21%;transform:rotate(-25deg);animation-delay:-3s}
-.piece-5 {left:38%;bottom:3%;transform:rotate(-8deg)}
 .wrapper-list {display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .wrapper-list span {background:white;padding:6px;border-radius:12px;font-size:14px;text-align:center}
 .wrapper-list img {display:block;width:76px;margin:0 auto 5px}
@@ -1037,9 +734,6 @@ input[type="checkbox"] {
 .pairs img {display:block;margin:auto;width:88%;height:65px}
 .detail:has(.pairs) .pack {aspect-ratio:1.35;background:#e1f6cc}
 .detail:has(.pairs) .pack img {width:94%;height:90%}
-.slide[href="/products/monstix/"] .sweet[class*="piece-"] {width:32%}
-.slide[href="/products/monstix/"] .piece-2 {top:68%}
-
 /* Delvor product gallery */
 .detail .delvor-stage {
   aspect-ratio: 1;

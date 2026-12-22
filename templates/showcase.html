@@ -1,0 +1,62 @@
+<section class="hero" aria-label="Featured confectionery" aria-roledescription="carousel"
+         data-theme="{{ slides.0.theme|default:'classic' }}">
+  <div aria-live="polite" class="scenes">
+    {% for scene in slides %}
+    {% with p=scene.product %}
+    <article class="scene" data-theme="{{ scene.theme }}" aria-label="{{ p.name }}" {% if not forloop.first %}hidden{% endif %}>
+      {% if scene.backdrop %}
+      <img class="backdrop" alt="" src="/static/scenes/{{ scene.backdrop }}.webp" {% if forloop.first %}fetchpriority="high"{% else %}fetchpriority="low"{% endif %}>
+      {% elif scene.theme == 'monstix' %}
+      <svg class="zap" viewBox="0 0 800 640" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#251079" d="M450 310 5 30l250 87-50-117 170 120L500 0l-32 140L765 0 605 173l195-32-139 156 139 138-211-28 178 233-265-121-92 121-68-129-275 95 147-148-214-49Z"/>
+        <path fill="#25e2ff" d="M396 325 28 113l262 86L194 0l170 170 55-170 30 197 298-174-172 209 225-45-175 126 175 68-232-10 197 225-285-139-52 183-65-190-250 172 138-199L0 506Z"/>
+        <path fill="#bcff12" d="M795 23 609 221l96-22-218 199 98-132-90 17ZM153 640l92-150-80 35 130-184-48 118 78-42Z"/>
+      </svg>
+      {% endif %}
+      <div class="scene-inner">
+        <div class="scene-copy">
+          <div class="imprint"><svg><use href="#star"/></svg>Novella Foods <i></i> {{ p.category }}<svg><use href="#star"/></svg></div>
+          <h1 class="scene-title"><span>{{ scene.first }}</span>{% if scene.last %} <em>{{ scene.last }}</em>{% endif %}</h1>
+          <p>{{ scene.caption }}</p>
+          <div class="scene-actions">
+            <a class="discover" href="{{ p.get_absolute_url }}" aria-label="Discover {{ p.name }}">Discover <svg><use href="#arrow"/></svg></a>
+            <a class="large" href="/products/">All products</a>
+          </div>
+        </div>
+        <a class="slide" draggable="false" href="{{ p.get_absolute_url }}" aria-label="View {{ p.name }}">
+          <img class="show-pack" src="{{ p.cover.src }}" alt="{{ p.cover.alt }}" {% if forloop.first %}fetchpriority="high"{% else %}fetchpriority="low"{% endif %}>
+          {% for wrapper in p.wrappers|slice:":5" %}
+            <img class="show-piece piece-{{ forloop.counter }}" src="{{ wrapper.src }}" alt="">
+          {% empty %}
+            {% if scene.theme == 'mini' %}
+              <img class="show-piece piece-1" src="/static/photos/green.webp" alt="">
+              <img class="show-piece piece-2" src="/static/photos/purple.webp" alt="">
+              <img class="show-piece piece-3" src="/static/photos/pink.webp" alt="">
+            {% elif scene.theme == 'kesh' %}
+              {% for photo in p.photos.all|slice:"1:4" %}
+                <img class="show-piece piece-{{ forloop.counter }}" src="{{ photo.src }}" alt="">
+              {% endfor %}
+            {% endif %}
+          {% endfor %}
+          <svg class="twinkle"><use href="#star"/></svg>
+          <svg class="twinkle"><use href="#star"/></svg>
+        </a>
+      </div>
+    </article>
+    {% endwith %}
+    {% empty %}
+    <div class="banner"><h1>Novella Foods</h1><p>{{ company.introduction }}</p><a class="btn" href="/products/">Explore products →</a></div>
+    {% endfor %}
+  </div>
+  {% if slides|length > 1 %}
+  <div class="scene-controls">
+    <button class="prev" aria-label="Previous product"><svg><use href="#arrow"/></svg></button>
+    <div class="dots">
+      {% for scene in slides %}
+      <button aria-label="Show {{ scene.product }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"></button>
+      {% endfor %}
+    </div>
+    <button class="forward" aria-label="Next product"><svg><use href="#arrow"/></svg></button>
+  </div>
+  {% endif %}
+</section>

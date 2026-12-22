@@ -28,28 +28,74 @@ find.onclick = () => {
   find.setAttribute("aria-expanded", open);
   if (open) quick.querySelector("input").focus();
 };
-const slides = all(".slide"),
+const hero = $(".hero"),
+  scenes = all(".scene"),
   dots = all(".dots button");
-if (slides.length > 1) {
+if (scenes.length > 1) {
   let current = 0;
   function show(n) {
-    current = (n + slides.length) % slides.length;
-    slides.forEach((s, i) => {
-      s.hidden = i !== current;
-      dots[i].setAttribute("aria-pressed", i === current);
-    });
+    const next = (n + scenes.length) % scenes.length;
+    if (next === current) return;
+    hero.style.setProperty("--incoming", n > current ? "25%" : "-25%");
+    hero.dataset.theme = scenes[next].dataset.theme;
+    scenes[current].hidden = true;
+    dots[current].setAttribute("aria-pressed", "false");
+    current = next;
+    scenes[next].hidden = false;
+    dots[next].setAttribute("aria-pressed", "true");
+    const rail = dots[next].parentElement;
+    if (rail.scrollWidth > rail.clientWidth) {
+      rail.scrollLeft = dots[next].offsetLeft - rail.clientWidth / 2;
+    }
   }
   dots.forEach((d, i) => (d.onclick = () => show(i)));
   $(".prev").onclick = () => show(current - 1);
   $(".forward").onclick = () => show(current + 1);
-  let x = 0;
-  $(".art").addEventListener("touchstart", (e) => (x = e.touches[0].clientX), {
-    passive: true,
-  });
-  $(".art").addEventListener("touchend", (e) => {
-    const dx = x - e.changedTouches[0].clientX;
-    if (Math.abs(dx) > 55) show(current - Math.sign(dx));
-  });
+  hero.onkeydown = (e) => {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    e.preventDefault();
+    const link = e.target.closest("a");
+    show(current + (e.key === "ArrowLeft" ? -1 : 1));
+    if (link)
+      scenes[current]
+        .querySelector("." + link.classList[0])
+        .focus({ preventScroll: true });
+    if (dots.includes(e.target)) dots[current].focus({ preventScroll: true });
+  };
+  let start,
+    dragged = false;
+  hero.onpointerdown = (e) => {
+    dragged = false;
+    if (!e.isPrimary || e.button !== 0 || e.target.closest("button")) return;
+    start = e;
+    e.target.setPointerCapture(e.pointerId);
+  };
+  hero.onpointercancel = () => {
+    start = null;
+  };
+  hero.ondragstart = (e) => e.preventDefault();
+  hero.onpointerup = (e) => {
+    if (start?.pointerId !== e.pointerId) return;
+    const dx = e.clientX - start.clientX,
+      dy = e.clientY - start.clientY;
+    start = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+      dragged = true;
+      show(current + Math.sign(dx));
+    }
+  };
+  // A swipe can begin on a product link. Don't follow it after the slide changes.
+  hero.addEventListener(
+    "click",
+    (e) => {
+      if (dragged && e.detail) {
+        e.preventDefault();
+        e.stopPropagation();
+        dragged = false;
+      }
+    },
+    true,
+  );
 }
 all(".peek").forEach(
   (b) => (b.onclick = () => b.nextElementSibling.showModal()),

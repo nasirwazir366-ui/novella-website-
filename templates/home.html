@@ -1,42 +1,6 @@
 {% extends 'base.html' %}
 {% block main %}
-<section class="hero" aria-label="Product highlights">
-<div class="rays"></div>
-<div class="wrap stage">
-<div class="copy">
-<div class="eyebrow"><svg viewBox="0 0 32 24"><g transform="rotate(-24 16 12)"><circle cx="16" cy="12" r="7"/><path d="M9 12L2 6v12zM23 12l7-6v12zM12 7v10M19 6v12"/></g></svg> Made in Pakistan</div>
-<h1>Little treats.<br><em>Big smiles.</em></h1>
-<p>We manufacture colourful candies and toffees for retailers, wholesalers and distributors worldwide.</p>
-<a class="btn large" href="/products/">Explore Products <svg><use href="#arrow"/></svg></a>
-</div>
-<div class="art">
-<svg class="burst"><use href="#marks"/></svg>
-<svg class="shine"><use href="#star"/></svg><svg class="shine next"><use href="#star"/></svg>
-<div class="slides" aria-live="polite">
-{% for p in slides %}
-<a class="slide" href="{{ p.get_absolute_url }}" {% if not forloop.first %}hidden{% endif %}>
-<img class="pouch" src="{{ p.cover.src }}" alt="{{ p.cover.alt }}" {% if forloop.first %}fetchpriority="high"{% endif %}>
-{% for wrapper in p.wrappers|slice:":5" %}
-<img class="sweet piece-{{ forloop.counter }}" src="{{ wrapper.src }}" alt="">
-{% empty %}
-{% if p.slug == "mini-candy" %}
-<img class="sweet mint" src="/static/photos/green.webp" alt="">
-<img class="sweet grape" src="/static/photos/purple.webp" alt="">
-<img class="sweet berry" src="/static/photos/pink.webp" alt="">
-{% endif %}
-{% endfor %}
-</a>
-{% endfor %}
-</div>
-<svg class="shine end"><use href="#star"/></svg>
-</div></div>
-{% if slides|length > 1 %}
-<button class="prev round" aria-label="Previous product"><svg><use href="#arrow"/></svg></button>
-<button class="forward round" aria-label="Next product"><svg><use href="#arrow"/></svg></button>
-<div class="dots">{% for p in slides %}<button aria-label="Show {{ p }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"></button>{% endfor %}</div>
-{% endif %}
-<svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0 29Q100 78 240 30T480 30T720 30T960 30T1200 30T1440 30V70H0Z"/></svg>
-</section>
+{% include 'showcase.html' %}
 <section class="wrap collection">
 <h2 class="decorated"><svg><use href="#marks"/></svg>Featured Products<svg><use href="#marks"/></svg></h2>
 {% include 'cards.html' %}
