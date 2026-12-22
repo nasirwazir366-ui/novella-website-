@@ -55,17 +55,90 @@ all(".peek").forEach(
   (b) => (b.onclick = () => b.nextElementSibling.showModal()),
 );
 all(".close").forEach((b) => (b.onclick = () => b.closest("dialog").close()));
-all(".thumbs button").forEach(
-  (b) =>
-    (b.onclick = () => {
-      const image = $(".detail .pack img");
-      image.src = b.firstElementChild.src;
-      image.alt = b.firstElementChild.alt;
-      all(".thumbs button").forEach((el) =>
-        el.setAttribute("aria-pressed", el === b),
+const thumbs = all(".thumbs button");
+if (thumbs.length) {
+  const image = $(".detail .pack img");
+  const stage = $(".delvor-stage");
+  const colours = all(".wrapper-list button");
+  let index = 0,
+    turn = 0;
+  function selectPhoto(target, direction = Math.sign(target - index)) {
+    const next = (target + thumbs.length) % thumbs.length;
+    if (next === index) return;
+    index = next;
+    const selected = thumbs[index],
+      source = selected.querySelector("img");
+    image.src = source.src;
+    image.alt = source.alt;
+    for (const button of [...thumbs, ...colours]) {
+      button.setAttribute(
+        "aria-pressed",
+        button.dataset.photo === selected.dataset.photo,
       );
-    }),
-);
+    }
+    if (!stage) return;
+    turn += direction * 60;
+    stage.style.setProperty("--turn", turn + "deg");
+    $(".gallery-status").textContent =
+      image.alt + ", " + (index + 1) + " of " + thumbs.length;
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      image.getAnimations().forEach((a) => a.cancel());
+      image.animate(
+        [
+          {
+            transform: `translateX(${direction * 28}%) rotate(${direction * 16}deg) scale(.72)`,
+            opacity: 0,
+          },
+          {
+            transform: `rotate(${direction * -4}deg) scale(1.04)`,
+            opacity: 1,
+            offset: 0.65,
+          },
+          { transform: "none", opacity: 1 },
+        ],
+        { duration: 520, easing: "ease-out" },
+      );
+    }
+  }
+  thumbs.forEach((button, i) => (button.onclick = () => selectPhoto(i)));
+  colours.forEach((button) => {
+    button.onclick = () => {
+      selectPhoto(
+        thumbs.findIndex((t) => t.dataset.photo === button.dataset.photo),
+      );
+      // On a phone the colour controls can be a full screen below the photo.
+      stage.scrollIntoView({ block: "nearest" });
+    };
+  });
+  if (stage) {
+    $(".gallery-back").onclick = () => selectPhoto(index - 1);
+    $(".gallery-next").onclick = () => selectPhoto(index + 1);
+    $(".product-gallery").onkeydown = (e) => {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      e.preventDefault();
+      selectPhoto(index + (e.key === "ArrowLeft" ? -1 : 1));
+      if (thumbs.includes(e.target))
+        thumbs[index].focus({ preventScroll: true });
+    };
+    let start;
+    stage.onpointerdown = (e) => {
+      if (!e.isPrimary || e.button !== 0 || e.target.closest("button")) return;
+      stage.setPointerCapture(e.pointerId);
+      start = e;
+    };
+    stage.onlostpointercapture = () => {
+      start = null;
+    };
+    stage.onpointerup = (e) => {
+      if (start?.pointerId !== e.pointerId) return;
+      const dx = e.clientX - start.clientX,
+        dy = e.clientY - start.clientY;
+      start = null;
+      if (Math.abs(dx) > 35 && Math.abs(dx) > Math.abs(dy))
+        selectPhoto(index - Math.sign(dx));
+    };
+  }
+}
 all("form").forEach((form) =>
   form.addEventListener("submit", () => {
     const b = form.querySelector("button");

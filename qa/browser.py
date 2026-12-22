@@ -83,6 +83,38 @@ def check(browser):
     p.click("summary")
     p.get_by_text("Toffees", exact=True).first.click()
     assert p.locator(".card").count() == 1
+    go("/products/eclair-delvor/")
+    stage = p.locator(".delvor-stage")
+    assert stage.locator(".toffee-ring img").count() == 6
+
+    def selected():
+        assert p.locator(".thumbs [aria-pressed=true]").count() == 1
+        thumb = p.locator(".thumbs [aria-pressed=true] img")
+        src = stage.locator(".delvor-main").evaluate("el=>el.src")
+        assert src == thumb.evaluate("el=>el.src")
+        return src
+
+    pouch = selected()
+    p.click(".gallery-back")
+    assert "emerald" in selected()
+    p.click(".gallery-next")
+    assert selected() == pouch
+    p.locator(".wrapper-list button").nth(1).click()
+    assert "plum" in selected()
+    p.locator(".thumbs button").nth(2).press("ArrowRight")
+    assert "turquoise" in selected()
+    assert not stage.evaluate("el=>el.getAnimations({subtree:true}).length")
+    box = stage.bounding_box()
+    assert box["y"] >= -1
+    x = box["x"] + box["width"] / 2
+    y = box["y"] + box["height"] / 2
+    for dx, expected in [(-90, "red"), (90, "turquoise")]:
+        p.mouse.move(x, y)
+        p.mouse.down()
+        p.mouse.move(x + dx, y, steps=4)
+        p.mouse.up()
+        assert expected in selected()
+
     go("/products/kesh-candy/")
     p.locator(".thumbs button").last.click()
     assert "peach" in p.get_attribute(".detail .pack img", "src")

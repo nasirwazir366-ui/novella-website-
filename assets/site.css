@@ -1039,3 +1039,83 @@ input[type="checkbox"] {
 .detail:has(.pairs) .pack img {width:94%;height:90%}
 .slide[href="/products/monstix/"] .sweet[class*="piece-"] {width:32%}
 .slide[href="/products/monstix/"] .piece-2 {top:68%}
+
+/* Delvor product gallery */
+.detail .delvor-stage {
+  aspect-ratio: 1;
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(ellipse, #fff1ed, #ffd3e1 71%);
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  cursor: grab;
+}
+.delvor-stage:active {cursor: grabbing}
+.delvor-stage img, .delvor-stage svg, .toffee-ring {pointer-events:none}
+.delvor-stage .delvor-main {
+  width: 68%;
+  height: 59%;
+  z-index: 1;
+}
+.delvor-stage button {
+  position: absolute;
+  z-index: 2;
+  width: clamp(38px, 3.4vw, 50px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 4px 14px #71124a1a;
+  display: grid;
+  place-items: center;
+}
+.delvor-stage button:hover {background:var(--ink);color:white}
+.gallery-back {left:2%}
+.gallery-back svg {transform:rotate(180deg)}
+.gallery-next {right:2%}
+.delvor-stage .gallery-status {position:absolute;padding:0;background:transparent;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.toffee-ring {
+  position:absolute;
+  inset:0;
+  transform:rotate(var(--turn, 0deg));
+}
+.toffee-ring, .toffee-ring span {
+  transition:transform 700ms cubic-bezier(.22,.8,.28,1);
+}
+.toffee-ring span {
+  position:absolute;
+  width:24%;
+  height:12%;
+  left:38%;
+  top:5%;
+  transform:rotate(calc(0deg - var(--turn, 0deg)));
+}
+.toffee-ring span:nth-child(2) {left:71.8%;top:24.5%}
+.toffee-ring span:nth-child(3) {left:71.8%;top:63.5%}
+.toffee-ring span:nth-child(4) {top:83%}
+.toffee-ring span:nth-child(5) {left:4.2%;top:63.5%}
+.toffee-ring span:nth-child(6) {left:4.2%;top:24.5%}
+.toffee-ring span img {
+  inset:0;
+  width:100%;
+  height:100%;
+  filter:drop-shadow(0 6px 4px #86184938);
+  transform:rotate(-17deg);
+  animation: drift 3.8s ease-in-out infinite alternate;
+}
+.toffee-ring span:nth-child(even) img {transform:rotate(18deg);animation-delay:-2s}
+.toffee-ring span:nth-child(3n) img {animation-delay:-3s}
+@keyframes drift {
+  from {translate:0 -6%;rotate:-5deg}
+  to {translate:0 6%;rotate:5deg}
+}
+.glint {position:absolute;color:white;width:6%;height:7%;top:10%;left:24%}
+.glint + .glint {top:83%;left:72%}
+.wrapper-list button {background:white;padding:6px;border:2px solid transparent;border-radius:12px;font-size:14px}
+.wrapper-list button:hover, .wrapper-list [aria-pressed="true"] {border-color:var(--pink)}
+.delvor-stage + .thumbs {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1.5%;margin-bottom:12px}
+.delvor-stage + .thumbs button {padding:4px;aspect-ratio:1}
+.delvor-stage + .thumbs img {width:100%;height:100%;object-fit:contain}
+@media(max-width:850px) {
+  .delvor-stage .delvor-main {width:61%}
+  .delvor-stage button svg {width:20px}
+}

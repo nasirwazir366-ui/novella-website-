@@ -1,0 +1,16 @@
+<div class="pack delvor-stage" role="group" aria-label="Eclair Delvor gallery" aria-roledescription="carousel">
+  <img class="delvor-main" src="{{ item.cover.src }}" alt="{{ item.cover.alt }}" draggable="false">
+  <div class="toffee-ring" aria-hidden="true">
+    {% for wrapper in item.wrappers|slice:":6" %}
+      <span><img src="{{ wrapper.src }}" alt=""></span>
+    {% endfor %}
+    {% if item.wrappers|length == 5 %}
+      <span><img src="{{ item.wrappers.2.src }}" alt=""></span>
+    {% endif %}
+  </div>
+  <svg class="glint" aria-hidden="true"><use href="#star"/></svg>
+  <svg class="glint" aria-hidden="true"><use href="#star"/></svg>
+  <button type="button" aria-label="Previous photo" class="gallery-back"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+  <button type="button" aria-label="Next photo" class="gallery-next"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+  <span class="gallery-status" role="status" aria-atomic="true"></span>
+</div>
