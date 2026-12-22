@@ -1,0 +1,7 @@
+{% if company.email %}<a href="mailto:{{ company.email }}">{{ company.email }}</a>{% endif %}
+{% if company.phone %}<a href="tel:{{ company.phone }}">{{ company.phone }}</a>{% endif %}
+{% if company.wa %}<a href="https://wa.me/{{ company.wa }}">WhatsApp ↗</a>{% endif %}
+{% if company.address %}<a href="https://www.google.com/maps/search/?api=1&amp;query={{ company.address|urlencode }}">{{ company.address }} · Map ↗</a>{% endif %}
+{% if company.facebook %}<a href="{{ company.facebook }}">Facebook ↗</a>{% endif %}
+{% if company.instagram %}<a href="{{ company.instagram }}">Instagram ↗</a>{% endif %}
+{% if company.linkedin %}<a href="{{ company.linkedin }}">LinkedIn ↗</a>{% endif %}

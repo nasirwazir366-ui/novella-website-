@@ -1,0 +1,27 @@
+databases:
+  - name: novella-db
+    plan: basic-256mb
+    databaseName: novella
+    region: singapore
+    ipAllowList: []
+services:
+  - type: web
+    name: novella-foods
+    runtime: python
+    region: singapore
+    plan: starter
+    buildCommand: python -m pip install -r requirements.txt && python manage.py collectstatic --noinput
+    preDeployCommand: python manage.py migrate --noinput
+    startCommand: gunicorn novella.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --timeout 60 --no-control-socket
+    healthCheckPath: /products/
+    envVars:
+      - key: PRODUCTION
+        value: "1"
+      - key: PYTHON_VERSION
+        value: "3.12.12"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: novella-db
+          property: connectionString

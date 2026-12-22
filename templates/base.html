@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ title|default:"Page unavailable" }} | Novella Foods</title>
+<meta name="description" content="{{ description }}">
+{% if canonical %}
+<link rel="canonical" href="{{ canonical }}">
+<meta property="og:title" content="{{ title }} | Novella Foods">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:image" content="{{ image }}">
+<script type="application/ld+json">{{ schema|safe }}</script>
+{% endif %}
+<link rel="icon" href="/static/logo.svg">
+<link rel="preload" href="/static/title.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/site.css">
+<script src="/static/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12H21M13 4l8 8-8 8"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5"/><path d="M16 16l6 6"/></symbol>
+<symbol id="star" viewBox="0 0 40 45"><path fill="currentColor" stroke="none" d="M19 1Q21 -2 22 3Q24 20 39 21Q42 23 38 24Q22 26 21 43Q19 47 18 42Q15 26 2 24Q-2 22 2 21Q17 18 19 1"/></symbol>
+<symbol id="marks" viewBox="0 0 60 60"><path d="M6 25L15 5M20 36L47 15M29 52L55 47" stroke-width="7"/></symbol>
+</svg>
+<header>
+<nav aria-label="Main navigation">
+<button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="links"><svg><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
+<a href="/" class="brand"><img src="/static/logo.svg" alt="Novella Foods" width="156" height="68"></a>
+<div id="links">
+<a href="/" {% if nav == 'home' %}aria-current="page"{% endif %}>Home</a>
+<details class="dropdown"><summary>Products <svg viewBox="0 0 24 24"><path d="M4 8l8 8 8-8"/></svg></summary>
+<div><a href="/products/">All products</a>{% for cat in categories %}<a href="/products/?category={{ cat|urlencode }}">{{ cat }}</a>{% endfor %}</div></details>
+<a href="/about/">About Us</a>
+<a href="/manufacturing/">Manufacturing</a>
+<a href="/contact/">Contact</a>
+</div>
+<button id="find" aria-label="Search products" aria-expanded="false"><svg><use href="#search"/></svg></button>
+<a class="btn trade" href="/wholesale/">Wholesale Enquiry <svg><use href="#arrow"/></svg></a>
+</nav>
+<form id="quick" class="filters" action="/products/" hidden><input type="search" name="q" placeholder="Search our products…" aria-label="Product name or flavour"><button class="btn">Search</button></form>
+</header>
+<main id="main">{% block main %}{% endblock %}</main>
+<footer><div class="wrap">
+<div><a href="/"><img width="155" src="/static/logo.svg" alt="Novella Foods"></a><p>Confectionery made in Pakistan.</p></div>
+<div><strong>Explore</strong><a href="/products/">All Products</a><a href="/about/">About Us</a><a href="/manufacturing/">Manufacturing</a></div>
+<div><strong>Get in touch</strong><a href="/wholesale/">Wholesale & distribution</a><a href="/contact/">Contact Us</a>{% include 'contacts.html' %}</div>
+<small>© {% now 'Y' %} Novella Foods &nbsp; · &nbsp; <a href="/privacy/">Privacy & cookies</a></small>
+</div></footer>
+</body></html>

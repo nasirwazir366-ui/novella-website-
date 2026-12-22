@@ -1,0 +1,8 @@
+<div class="grid">
+{% for p in items %}<article class="card">
+<a href="{{ p.get_absolute_url }}">{% include 'pack.html' %}<h3>{{ p.name }} <svg><use href="#arrow"/></svg></h3></a>
+<button class="peek" aria-label="Quick view {{ p.name }}"><svg viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+<dialog><button class="close" aria-label="Close">×</button>
+{% include 'pack.html' %}<h3>{{ p.name }}</h3><p>{{ p.description|default:p.category|truncatewords:25 }}</p><a class="btn" href="{{ p.get_absolute_url }}">View product →</a></dialog>
+</article>{% empty %}<p>No products found. <a href="/products/">See all products</a></p>{% endfor %}
+</div>

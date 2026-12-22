@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block main %}
+<section class="wrap collection">
+<h1>Our Products</h1>
+<form class="filters"><input type="search" name="q" value="{{ q }}" placeholder="Search products or flavours" aria-label="Search products"><select name="category" aria-label="Category"><option value="">All categories</option>{% for c in categories %}<option {% if c == category %}selected{% endif %}>{{ c }}</option>{% endfor %}</select><button class="btn">Search</button>{% if category or q %}<a href="/products/">Reset</a>{% endif %}</form>
+{% include 'cards.html' %}
+</section>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block main %}
+<div class="banner"><h1>{{ title }}</h1><p>{{ company.introduction }}</p></div>
+<section class="wrap info">
+{% if factory %}<div class="factory">{% for photo in company.photos.all %}<figure><img src="{{ photo.src }}" alt="{{ photo.alt }}"><figcaption>{{ photo.alt }}</figcaption></figure>{% empty %}<img src="/static/photos/pink.webp" alt=""><p>Factory photography coming soon</p>{% endfor %}</div>{% endif %}
+<div class="sections">{% for label,content in sections %}<article><h3>{{ label }}</h3>{{ content|default:"Details coming soon."|linebreaks }}</article>{% endfor %}</div>
+</section>
+<div class="banner"><a class="btn" href="/contact/">Ask us a question →</a></div>
+{% endblock %}

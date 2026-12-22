@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block main %}
+<section class="story"><div class="wrap formpage">
+<div><span class="eyebrow">Novella Foods · Pakistan</span><h1>{{ title }}</h1>
+<p>{% if trade %}Tell us about your business, your market and the products you want to stock.{% else %}Have a question about our sweets? Send us a message here.{% endif %}</p>
+{% include 'contacts.html' %}</div>
+<form method="post" class="enquiry">
+{% csrf_token %}
+{% for message in messages %}<h3 role="status">{{ message }}</h3>{% endfor %}
+{% if form.errors %}<strong role="alert">Please check the highlighted fields. {{ form.non_field_errors }}</strong>{% endif %}
+{% for field in form %}
+{% if field.name == 'products' %}<fieldset><legend>{{ field.label }}</legend>{{ field }}{{ field.errors }}</fieldset>
+{% else %}<div class="field {{ field.name }}">{{ field.label_tag }}{{ field }}{{ field.errors }}</div>{% endif %}
+{% endfor %}
+<small>We use your details to handle this enquiry. <a href="/privacy/" target="_blank">Privacy notice</a></small>
+<button class="btn">Send enquiry <svg><use href="#arrow"/></svg></button>
+</form></div></section>
+{% endblock %}

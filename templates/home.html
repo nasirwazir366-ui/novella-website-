@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block main %}
+<section class="hero" aria-label="Product highlights">
+<div class="rays"></div>
+<div class="wrap stage">
+<div class="copy">
+<div class="eyebrow"><svg viewBox="0 0 32 24"><g transform="rotate(-24 16 12)"><circle cx="16" cy="12" r="7"/><path d="M9 12L2 6v12zM23 12l7-6v12zM12 7v10M19 6v12"/></g></svg> Made in Pakistan</div>
+<h1>Little treats.<br><em>Big smiles.</em></h1>
+<p>We manufacture colourful candies and toffees for retailers, wholesalers and distributors worldwide.</p>
+<a class="btn large" href="/products/">Explore Products <svg><use href="#arrow"/></svg></a>
+</div>
+<div class="art">
+<svg class="burst"><use href="#marks"/></svg>
+<svg class="shine"><use href="#star"/></svg><svg class="shine next"><use href="#star"/></svg>
+<img class="sweet mint" src="/static/photos/green.webp" alt="">
+<img class="sweet grape" src="/static/photos/purple.webp" alt="">
+<div class="slides" aria-live="polite">
+{% for p in slides %}<a class="slide" href="{{ p.get_absolute_url }}" {% if not forloop.first %}hidden{% endif %}><img src="{{ p.cover.src }}" alt="{{ p.cover.alt }}" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}></a>{% empty %}<img width="80%" src="/static/photos/pink.webp" alt="Pink wrapped sweet">{% endfor %}
+</div>
+<img class="sweet berry" src="/static/photos/pink.webp" alt="">
+<svg class="shine end"><use href="#star"/></svg>
+</div></div>
+{% if slides|length > 1 %}
+<button class="prev round" aria-label="Previous product"><svg><use href="#arrow"/></svg></button>
+<button class="forward round" aria-label="Next product"><svg><use href="#arrow"/></svg></button>
+<div class="dots">{% for p in slides %}<button aria-label="Show {{ p }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"></button>{% endfor %}</div>
+{% endif %}
+<svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0 29Q100 78 240 30T480 30T720 30T960 30T1200 30T1440 30V70H0Z"/></svg>
+</section>
+<section class="wrap collection">
+<h2 class="decorated"><svg><use href="#marks"/></svg>Featured Products<svg><use href="#marks"/></svg></h2>
+{% include 'cards.html' %}
+<div class="categories"><a class="btn" href="/products/">View all products <svg><use href="#arrow"/></svg></a>{% for c in categories %}<a href="/products/?category={{ c|urlencode }}">{{ c }} →</a>{% endfor %}</div>
+</section>
+<section class="story"><div class="wrap split">
+<div><span class="eyebrow">About us</span><h2>Meet Novella Foods</h2><p>{{ company.introduction }}</p><a href="/about/">Our story →</a></div>
+<div><span class="eyebrow">Manufacturing</span><h2>Behind the wrapper</h2><p>{{ company.factory|default:"From production to packaging, find out what goes into making our confectionery in Pakistan."|truncatewords:35 }}</p><a href="/manufacturing/">Explore manufacturing →</a></div>
+</div></section>
+<section class="wrap collection"><h2>Why choose us?</h2><div class="reasons">
+<div><h3>A mix for your shelves</h3>Compare candies and toffees across the Novella range.</div>
+<div><h3>Direct enquiries</h3>Ask the manufacturer about flavours, pack sizes and pricing.</div>
+<div><h3>Local & international</h3>Tell us about your market and the quantities you need.</div></div></section>
+<section class="banner"><h2>Become a distributor</h2><p>Bring Novella Foods to your market.</p><a class="btn" href="/wholesale/">Wholesale Enquiry <svg><use href="#arrow"/></svg></a><a href="/contact/">Contact Us →</a></section>
+{% endblock %}

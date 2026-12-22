@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block main %}
+<section class="wrap split detail">
+<div>{% include 'pack.html' with p=item %}
+{% if item.photos.all|length > 1 %}<div class="thumbs">{% for photo in item.photos.all %}<button aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"><img src="{{ photo.src }}" alt="{{ photo.alt }}"></button>{% endfor %}</div>{% endif %}
+{% if item.cover.sample %}<small>Illustrative packaging · Final artwork may vary.</small>{% endif %}</div>
+<div><a href="/products/">← All products</a>
+<h1>{{ item.name }}</h1><strong>{{ item.category }}</strong>
+<p>{{ item.description|default:"Contact us for current product details and availability." }}</p>
+<dl><dt>Available flavours</dt><dd>{{ item.flavours|default:"Ask for details" }}</dd>
+<dt>Packaging sizes</dt><dd>{{ item.packaging_sizes|default:"Ask for details" }}</dd>
+<dt>Specifications</dt><dd>{{ item.specifications|default:"Ask for details"|linebreaksbr }}</dd></dl>
+<a class="btn" href="/wholesale/?product={{ item.slug }}">Wholesale Enquiry <svg><use href="#arrow"/></svg></a></div>
+</section>
+<section class="wrap collection"><h2>More to explore</h2>{% include 'cards.html' %}</section>
+{% endblock %}
